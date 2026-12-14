@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { ProjectCard } from "@/components/home/project-card";
 import { PresalesDemo, RivetsDemo } from "@/components/home/project-demos";
+import { RimcolonyImage } from "@/components/home/rimcolony-image";
 import { Section } from "@/components/home/section";
 import {
   lullwakeProject,
@@ -38,11 +39,9 @@ export function ProjectsSection() {
           project={rimcolonyProject}
           layout="tall"
           visual={
-            <Image
-              src="/rimcolony.webp"
+            <RimcolonyImage
               alt="Vue d’ensemble d’une colonie dans RimColony : colons actifs, objectifs, stocks critiques et ressources suivies"
-              width={1920}
-              height={1290}
+
               sizes={imageSizes}
               className={`${imageClass} object-top`}
             />

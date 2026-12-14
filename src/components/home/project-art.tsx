@@ -61,9 +61,9 @@ export function CommunicationPreview() {
   return (
     <svg viewBox="0 0 200 40" aria-hidden="true" className="w-full">
       <path d="M34 20h132" stroke="#c3cad4" strokeWidth="2" />
-      <circle cx="26" cy="20" r="9" fill="#16233f" />
+      <circle cx="26" cy="20" r="9" fill="currentColor" />
       <circle cx="100" cy="20" r="6" fill="#f5b02e" />
-      <circle cx="174" cy="20" r="9" fill="#16233f" />
+      <circle cx="174" cy="20" r="9" fill="currentColor" />
     </svg>
   );
 }
@@ -78,10 +78,10 @@ export function CustomPreview() {
         height="38"
         rx="4"
         fill="none"
-        stroke="#586377"
+        stroke="currentColor"
         strokeDasharray="5 4"
       />
-      <path d="M100 13v14m-7-7h14" stroke="#586377" strokeWidth="2" />
+      <path d="M100 13v14m-7-7h14" stroke="currentColor" strokeWidth="2" />
     </svg>
   );
 }

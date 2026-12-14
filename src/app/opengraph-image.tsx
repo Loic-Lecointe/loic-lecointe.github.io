@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { profileConfig } from "@/config/profile";
 
-export const alt = "Loïc Lecointe, développeur web full stack";
+export const alt = "Loïc Lecointe, développeur full stack";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

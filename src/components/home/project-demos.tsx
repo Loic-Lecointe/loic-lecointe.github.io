@@ -67,13 +67,13 @@ export function PresalesDemo() {
           ))}
         </fieldset>
 
-        <div className="min-h-72 rounded-lg bg-white text-[#16233f]">
-          <p className="border-b border-[#dfe3e8] px-3 py-2 text-sm">
+        <div className="min-h-72 rounded-lg bg-white text-[#16233f] dark:bg-[#0e1626] dark:text-white">
+          <p className="border-b border-[#dfe3e8] px-3 py-2 text-sm dark:border-line">
             Application du client
           </p>
           <div className="space-y-2 p-3">
             {selected.length === 0 && (
-              <p className="text-sm text-[#586377]">
+              <p className="text-sm text-[#586377] dark:text-muted">
                 Choisissez au moins un module.
               </p>
             )}
@@ -82,7 +82,7 @@ export function PresalesDemo() {
               .map(({ name, preview }) => (
                 <div
                   key={name}
-                  className="rounded-md bg-[#edf1f7] p-2 text-sm transition-opacity duration-200 starting:opacity-0"
+                  className="rounded-md bg-[#edf1f7] p-2 text-sm transition-opacity duration-200 dark:bg-[#213a5f] starting:opacity-0"
                 >
                   <p className="mb-1.5">{name}</p>
                   {preview}

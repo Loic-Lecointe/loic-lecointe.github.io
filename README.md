@@ -1,6 +1,6 @@
 # Portfolio de Loïc Lecointe
 
-Portfolio de Loïc Lecointe, développeur web full stack : https://loic-lecointe-portfolio.vercel.app
+Portfolio de Loïc Lecointe, développeur full stack : https://loic-lecointe-portfolio.vercel.app
 
 Il présente mes projets, mon expérience et mes compétences. Deux applications d’entreprise confidentielles y sont montrées sous forme de démonstrations interactives simplifiées.
 

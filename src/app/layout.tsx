@@ -20,7 +20,10 @@ const plexSans = IBM_Plex_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#121a2a" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
-    "développeur web full stack",
+    "développeur full stack",
     "développeur front-end",
     "Next.js",
     "React",
@@ -101,7 +104,7 @@ export default function RootLayout({
         />
         <a
           href="#main-content"
-          className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white transition-transform focus:translate-y-0"
+          className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-card transition-transform focus:translate-y-0"
         >
           Aller au contenu principal
         </a>

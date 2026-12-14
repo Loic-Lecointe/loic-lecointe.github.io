@@ -1,12 +1,12 @@
 export const profileConfig = {
   name: "Loïc Lecointe",
-  role: "Développeur web full stack",
+  role: "Développeur Full Stack",
 
   headline:
-    "Je développe des applications web, de la base de données à l’interface",
+    "Je développe des applications complètes, de la base de données à l’interface",
 
   introduction:
-    "Trois ans en R&D industrielle, alternance comprise : des applications web en Next.js et un logiciel de contrôle qualité en C#. Je cherche un poste de développeur web, front-end ou full stack.",
+    "Trois ans en R&D industrielle, alternance comprise : des applications web en Next.js et un logiciel de contrôle qualité en C#. Je cherche un poste de développeur full stack, web ou front-end.",
 
   contract: "CDI",
   location: "Autour de Dunkerque, ou Lille avec télétravail",
