@@ -2,7 +2,7 @@ import type { Project } from "@/types/project";
 
 export const presalesProject: Project = {
   slug: "application-avant-vente",
-  title: "Application d’avant-vente modulaire",
+  title: "Application d’avant‑vente modulaire",
   summary:
     "Chaque client a des besoins différents. Plutôt que de repartir de zéro, le chargé d’affaires assemble et configure des modules réutilisables.",
   role: "Seul développeur : interface, base de données et connexion avec l’Active Directory de l’entreprise.",
@@ -44,7 +44,7 @@ export const lullwakeProject: Project = {
   slug: "lullwake",
   title: "Lullwake",
   summary:
-    "Une ville ne se réveille plus. Le joueur entre dans les rêves des dormeurs, affronte leurs cauchemars et les ramène. Un action-RPG en vue isométrique, avec des donjons générés.",
+    "Une ville ne se réveille plus. Le joueur entre dans les rêves des dormeurs, affronte leurs cauchemars et les ramène. Un action‑RPG en vue isométrique, avec des donjons générés.",
   role: "Projet personnel, pour apprendre le développement de jeux vidéo.",
   status: "En cours : première boucle jouable, visuels provisoires.",
   technologies: ["Godot", "GDScript"],

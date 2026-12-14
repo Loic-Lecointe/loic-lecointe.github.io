@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* data-theme is set in layout.tsx and changed by ThemeToggle. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Marine et ambre, comme sur le CV. Le marine ouvre et ferme la page. */
 @theme inline {
   --font-display: var(--font-archivo);
@@ -22,23 +25,22 @@
 
 @layer base {
   html {
-    color-scheme: light dark;
+    color-scheme: light;
     scroll-behavior: smooth;
   }
 
-  /* Follows the system setting: only the tokens change. */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-background: #121a2a;
-      --color-card: #121a2a;
-      --color-surface: #0b111d;
-      --color-ink: #eef2f8;
-      --color-body: #c3cbd9;
-      --color-muted: #98a4b8;
-      --color-line: #27334b;
-      --color-line-strong: #4b5a76;
-      --color-chip: #2d4069;
-    }
+  /* Only the tokens change. */
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-background: #121a2a;
+    --color-card: #121a2a;
+    --color-surface: #0b111d;
+    --color-ink: #eef2f8;
+    --color-body: #c3cbd9;
+    --color-muted: #98a4b8;
+    --color-line: #27334b;
+    --color-line-strong: #4b5a76;
+    --color-chip: #2d4069;
   }
 
   h1,
@@ -119,5 +121,146 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/*
+ * Each animation shows what the work does, stops by itself in under five
+ * seconds and ends on the static drawing. Pointing at a preview replays it.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .preview {
+    animation: preview-in 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .preview:nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .preview:nth-child(3) {
+    animation-delay: 240ms;
+  }
+
+  .belt-parts {
+    animation: belt-parts 1200ms ease-in-out 600ms 3;
+  }
+
+  .belt-checked {
+    animation: belt-checked 1200ms linear 600ms 3;
+  }
+
+  .message {
+    animation: message 1800ms ease-in-out 600ms 2;
+  }
+
+  .rivet-check {
+    animation: rivet-check 2000ms ease-in-out 600ms 2;
+  }
+
+  .preview:is(:hover, :focus-visible)
+    :is(.belt-parts, .belt-checked, .message, .rivet-check) {
+    animation-iteration-count: infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Touch screens cannot hover: there, scrolling moves the previews. */
+    @media (hover: none) {
+      .preview {
+        view-timeline: --preview;
+      }
+
+      .preview :is(.belt-parts, .belt-checked, .message, .rivet-check) {
+        animation-delay: 0s;
+        animation-duration: auto;
+        animation-timeline: --preview;
+        animation-range: cover 10% cover 90%;
+      }
+    }
+
+    /* The career line draws itself while scrolling. */
+    .career-line {
+      animation: career-line linear both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 30%;
+    }
+
+    @media (width >= 64rem) {
+      li:nth-child(2) > .career-line {
+        animation-range: cover 20% cover 38%;
+      }
+
+      li:nth-child(3) > .career-line {
+        animation-range: cover 30% cover 48%;
+      }
+    }
+  }
+}
+
+@keyframes preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes belt-parts {
+  0%,
+  35% {
+    transform: none;
+  }
+
+  100% {
+    transform: translateX(38px);
+  }
+}
+
+@keyframes belt-checked {
+  0%,
+  35%,
+  100% {
+    opacity: 1;
+  }
+
+  45%,
+  95% {
+    opacity: 0;
+  }
+}
+
+@keyframes message {
+  25% {
+    transform: translateX(62px);
+  }
+
+  75% {
+    transform: translateX(-62px);
+  }
+}
+
+@keyframes rivet-check {
+  0%,
+  10%,
+  90%,
+  100% {
+    transform: none;
+    background-color: var(--color-accent);
+  }
+
+  25%,
+  40% {
+    transform: translateX(-100%);
+    background-color: rgb(154 165 184 / 0.35);
+  }
+
+  60%,
+  75% {
+    transform: translateX(100%);
+    background-color: rgb(154 165 184 / 0.35);
+  }
+}
+
+@keyframes career-line {
+  from {
+    transform: scale(var(--from-x, 1), var(--from-y, 0));
   }
 }

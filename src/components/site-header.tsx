@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { DesktopNavigation } from "@/components/desktop-navigation";
 import { MobileNavigation } from "@/components/mobile-navigation";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { profileConfig } from "@/config/profile";
 
 export function SiteHeader() {
@@ -15,9 +16,11 @@ export function SiteHeader() {
           {profileConfig.name}
         </Link>
 
-        <DesktopNavigation />
-
-        <MobileNavigation />
+        <div className="flex items-center gap-3 lg:gap-6">
+          <DesktopNavigation />
+          <ThemeToggle />
+          <MobileNavigation />
+        </div>
       </div>
     </header>
   );

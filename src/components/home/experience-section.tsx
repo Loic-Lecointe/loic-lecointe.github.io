@@ -17,6 +17,10 @@ export function ExperienceSection() {
           >
             <span
               aria-hidden="true"
+              className="career-line absolute inset-y-0 -left-0.5 w-0.5 origin-top-left bg-accent lg:inset-x-0 lg:-top-0.5 lg:bottom-auto lg:h-0.5 lg:w-auto lg:[--from-x:0] lg:[--from-y:1]"
+            />
+            <span
+              aria-hidden="true"
               className="absolute top-1 -left-[0.6875rem] size-5 rounded-full border-4 border-card bg-accent ring-2 ring-ink lg:-top-[0.6875rem] lg:left-0"
             />
             <h3 className="text-2xl leading-8 lg:text-[1.75rem]">
