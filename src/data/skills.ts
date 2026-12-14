@@ -23,6 +23,7 @@ export const skillLevels = [
       "Three.js",
       "GSAP",
       "Java",
+      "Spring",
       "Python",
       "PostgreSQL",
       "MySQL",
