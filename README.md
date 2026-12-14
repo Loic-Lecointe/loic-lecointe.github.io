@@ -24,7 +24,7 @@ Refonte du portfolio professionnel de Loïc Lecointe, développeur full-stack et
 - GitHub Actions ;
 - Vercel.
 
-Les tests unitaires, les tests d’accessibilité et les tests E2E seront ajoutés dans les prochains lots avec Vitest, Testing Library et Playwright.
+Après chaque build, `npm run check:links` vérifie que les liens internes (sections, CV) ont bien une cible.
 
 ## Déploiement
 
@@ -80,6 +80,7 @@ npm run lint
 npm run typecheck
 npm run audit:prod
 npm run build
+npm run check:links
 ```
 
 Exécuter l’ensemble des contrôles bloquants :
@@ -114,6 +115,7 @@ docs/decisions/0002-audit-dependances-developpement.md
 | `npm run typecheck`    | Vérifie les types TypeScript                    |
 | `npm run audit:prod`   | Audite les dépendances de production            |
 | `npm run audit:all`    | Audite toutes les dépendances                   |
+| `npm run check:links`  | Vérifie les liens internes du build             |
 | `npm run verify`       | Exécute les contrôles bloquants du projet       |
 
 ## Intégration continue
@@ -124,7 +126,8 @@ La CI GitHub exécute les contrôles suivants sur les pull requests et sur la br
 - lint ;
 - vérification TypeScript ;
 - audit des dépendances de production ;
-- build de production.
+- build de production ;
+- liens internes.
 
 Une pull request ne peut pas être fusionnée si un contrôle obligatoire échoue.
 
@@ -152,6 +155,6 @@ docs/migration/anciennes-routes.md
 
 ## État du projet
 
-Le portfolio est complet : accueil, projets, expériences, compétences, formation, à propos et contact. Le CV téléchargeable se trouve dans `public/cv-loic-lecointe.pdf` et doit être remplacé à chaque mise à jour.
+Le portfolio est complet : accueil, expériences, projets, compétences, formation, à propos et contact. Le CV téléchargeable se trouve dans `public/cv-loic-lecointe.pdf` et doit être remplacé à chaque mise à jour.
 
-Les pages détaillées de projets et les tests automatisés seront ajoutés progressivement.
+Les pages détaillées de projets seront ajoutées progressivement.

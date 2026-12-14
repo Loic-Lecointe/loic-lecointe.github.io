@@ -5,13 +5,13 @@ import { educationEntries } from "@/data/education";
 export function EducationSection() {
   return (
     <section
-      id="parcours"
+      id="formation"
       aria-labelledby="education-title"
       className="scroll-mt-16 border-b border-border"
     >
       <div className="mx-auto grid max-w-6xl gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-28">
         <div>
-          <SectionHeading id="education-title" title="Parcours" />
+          <SectionHeading id="education-title" title="Formation" />
 
           <ol className="mt-10 space-y-8">
             {educationEntries.map((entry) => (
@@ -43,7 +43,7 @@ export function EducationSection() {
             id="about-title"
             className="text-3xl leading-[1.05] font-bold sm:text-5xl"
           >
-            En dehors du code
+            À propos
           </h2>
 
           <div className="mt-8 space-y-5">

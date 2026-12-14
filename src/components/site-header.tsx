@@ -10,7 +10,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="relative mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
-          href="#accueil"
+          href="/#accueil"
           className="flex items-center gap-2.5 rounded-sm font-display text-base font-semibold tracking-tight [font-stretch:115%] focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none"
         >
           {profileConfig.name}
@@ -32,12 +32,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={`mailto:${profileConfig.email}`}
+          <Link
+            href="/#contact"
             className="hidden min-h-9 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none sm:inline-flex"
           >
             Me contacter
-          </a>
+          </Link>
           <ThemeToggle />
           <MobileNavigation />
         </div>

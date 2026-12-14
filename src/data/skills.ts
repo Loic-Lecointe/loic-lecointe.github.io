@@ -16,37 +16,28 @@ export const skillGroups = [
   },
   {
     id: "motion",
-    title: "Animation et 3D web",
-    summary:
-      "Scènes WebGL et animations au scroll, sans sacrifier la performance.",
-    technologies: ["Three.js", "GSAP"],
+    title: "Animation, 3D et jeu",
+    summary: "Scènes WebGL, animations au scroll et jeu vidéo en 2D.",
+    technologies: ["Three.js", "GSAP", "Godot"],
   },
   {
     id: "backend",
-    title: "Back-end et validation",
-    summary: "Logique métier, API et validation des données.",
-    technologies: ["C# / .NET", "Spring", "JEE", "Node.js", "Zod"],
+    title: "Back-end",
+    summary: "Logique métier et accès aux données.",
+    technologies: ["C# / .NET", "Java", "Spring", "Python"],
   },
   {
     id: "desktop",
     title: "Logiciel métier",
     summary:
       "Applications desktop et interfaces opérateur en contexte industriel.",
-    technologies: [
-      "C#",
-      "WPF",
-      "XAML",
-      "MVVM",
-      "WinCC Unified",
-      "Python",
-      "Java",
-    ],
+    technologies: ["C#", "WPF", "XAML", "MVVM", "Siemens WinCC Unified"],
   },
   {
     id: "data",
     title: "Bases de données",
     summary: "Modélisation relationnelle et documentaire.",
-    technologies: ["SQL", "PostgreSQL", "MySQL", "MongoDB", "Prisma"],
+    technologies: ["SQL", "PostgreSQL", "MySQL", "MongoDB"],
   },
   {
     id: "tooling",

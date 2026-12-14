@@ -15,9 +15,8 @@ export function ExperienceSection() {
           id="experience-title"
           title="Trois ans en R&D industrielle"
         >
-          Du stage au CDI chez BFlex Techno (Baron Groupe) : des applications
-          web, des logiciels de production et des interfaces opérateur, livrés à
-          des équipes qui s’en servent tous les jours.
+          Du stage à l’alternance, puis au CDI : des applications web, des
+          logiciels de suivi qualité et des interfaces opérateur.
         </SectionHeading>
 
         <div className="mt-14">

@@ -11,7 +11,7 @@ export const profileConfig = {
   headline: "Du site web animé au logiciel d’atelier.",
 
   introduction:
-    "Développeur full stack, j’ai passé trois ans en R&D industrielle à construire des applications Next.js, des logiciels WPF et des interfaces opérateur. Je cherche aujourd’hui un CDI où concevoir des produits utiles, de l’interface jusqu’à la base de données.",
+    "Trois ans en R&D industrielle, en alternance puis en CDI. J’ai mené seul plusieurs projets, de la conception au développement, en web (React, Next.js) comme en logiciel métier (C#, WPF). Je recherche un poste de développeur full stack, front-end, web ou logiciel.",
 
   githubUrl: "https://github.com/Loic-Lecointe",
   linkedinUrl: "https://www.linkedin.com/in/lo%C3%AFc-lecointe-0bba70250/",

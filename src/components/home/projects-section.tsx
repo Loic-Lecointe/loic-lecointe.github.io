@@ -11,8 +11,8 @@ export function ProjectsSection() {
     >
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <SectionHeading id="projects-title" title="Projets choisis">
-          Deux réalisations professionnelles, présentées sans données
-          confidentielles, et deux projets personnels qui montrent ce que
+          Des réalisations professionnelles, présentées sans données
+          confidentielles, et des projets personnels qui montrent ce que
           j’explore en dehors du travail.
         </SectionHeading>
 

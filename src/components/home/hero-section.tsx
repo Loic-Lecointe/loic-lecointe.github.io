@@ -49,8 +49,8 @@ export function HeroSection() {
             style={{ animationDelay: "100ms" }}
             className={`${reveal} mt-8 font-display text-[clamp(3rem,9vw,6.25rem)] leading-[0.92] font-bold tracking-[-0.03em] [font-stretch:125%]`}
           >
-            <span className="block">Loïc</span>
-            <span className="block">Lecointe</span>
+            <span className="block">Loïc</span>{" "}
+            <span className="block">Lecointe</span>{" "}
             <span className="mt-4 block font-sans text-lg font-medium tracking-normal text-primary [font-stretch:100%] sm:text-xl">
               {profileConfig.role}
             </span>
