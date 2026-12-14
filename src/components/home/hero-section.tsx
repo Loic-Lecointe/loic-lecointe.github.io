@@ -12,6 +12,7 @@ import {
   CommunicationPreview,
   Rivet,
 } from "@/components/home/project-art";
+import { RimcolonyImage } from "@/components/home/rimcolony-image";
 import { profileConfig } from "@/config/profile";
 import {
   presalesProject,
@@ -36,10 +37,10 @@ function WorkLink({ project, className, children }: WorkLinkProps) {
   return (
     <Link
       href={`/#${project.slug}`}
-      className={`group flex flex-col overflow-hidden rounded-xl bg-white text-[#16233f] ${className ?? ""}`}
+      className={`group flex flex-col overflow-hidden rounded-xl bg-white text-[#16233f] dark:bg-[#0e1626] dark:text-white ${className ?? ""}`}
     >
       {children}
-      <span className="border-t border-[#d9e0ea] px-4 py-2.5 text-[0.9375rem] leading-5 font-medium underline-offset-4 group-hover:underline">
+      <span className="border-t border-[#d9e0ea] px-4 py-2.5 text-[0.9375rem] leading-5 font-medium underline-offset-4 group-hover:underline dark:border-line">
         {project.title}
       </span>
     </Link>
@@ -104,24 +105,21 @@ export function HeroSection() {
           className="grid grid-cols-2 gap-3 sm:gap-4"
         >
           <WorkLink project={rimcolonyProject} className="col-span-2">
-            <Image
-              src="/rimcolony.webp"
+            <RimcolonyImage
               alt=""
-              width={1920}
-              height={1290}
-              priority
+              fetchPriority="high"
               sizes="(min-width: 1024px) 38rem, 92vw"
               className="aspect-[16/9] w-full object-cover object-top"
             />
           </WorkLink>
           <WorkLink project={presalesProject}>
-            <span className="flex flex-1 flex-col justify-center gap-2 bg-[#edf1f7] p-4">
+            <span className="flex flex-1 flex-col justify-center gap-2 bg-[#edf1f7] p-4 dark:bg-[#213a5f]">
               <CameraPreview />
               <CommunicationPreview />
             </span>
           </WorkLink>
           <WorkLink project={rivetsProject}>
-            <span className="grid flex-1 grid-cols-3 items-center bg-[#edf1f7] p-4">
+            <span className="grid flex-1 grid-cols-3 items-center bg-[#edf1f7] p-4 dark:bg-[#213a5f]">
               <Rivet defect={null} />
               <span className="rounded-lg bg-accent py-3">
                 <Rivet defect="tige tordue" />

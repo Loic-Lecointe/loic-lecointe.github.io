@@ -1,31 +1,57 @@
+import {
+  presalesProject,
+  rimcolonyProject,
+  rivetsProject,
+} from "@/data/projects";
+
+export const strengths = [
+  {
+    title: "Porter seul un projet web",
+    text: "Interface, base de données et connexion à l’Active Directory, en Next.js.",
+    project: presalesProject,
+  },
+  {
+    title: "Reprendre et améliorer un logiciel existant",
+    text: "Audit, refonte puis évolutions d’une application C# livrée à un client.",
+    project: rivetsProject,
+  },
+  {
+    title: "Mener une idée jusqu’au prototype",
+    text: "Comptes, base de données et suggestions automatiques, sur mon temps libre.",
+    project: rimcolonyProject,
+  },
+] as const;
+
 export const skillGroups = [
   {
     title: "Front-end",
-    skills: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
+    fluent: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "HTML / CSS",
+      "Tailwind CSS",
+    ],
+    practiced: ["Three.js", "GSAP"],
     proof: "Application d’avant-vente, site vitrine, RimColony et ce portfolio",
   },
   {
     title: "Back-end et logiciel",
-    skills: ["C#", ".NET", "WPF", "SQL"],
-    proof: "C#, .NET et WPF : suivi qualité de rivets",
+    fluent: ["C#", ".NET", "WPF", "XAML", "MVVM"],
+    practiced: ["Node.js", "Java", "Spring", "Python"],
+    proof: "Suivi qualité de rivets, avec ses comptes utilisateurs et licences",
   },
   {
-    title: "Outils",
-    skills: ["Git", "GitHub", "GitLab"],
-    proof: "Référent GitHub de l’équipe pendant mon alternance",
+    title: "Bases de données",
+    fluent: ["SQL"],
+    practiced: ["PostgreSQL", "MySQL", "MongoDB"],
+    proof: "Application d’avant-vente et RimColony",
   },
-] as const;
-
-export const practicedSkills = [
-  "Node.js",
-  "Three.js",
-  "GSAP",
-  "Java",
-  "Spring",
-  "Python",
-  "PostgreSQL",
-  "MySQL",
-  "MongoDB",
-  "Docker",
-  "Jira",
+  {
+    title: "Outils et méthodes",
+    fluent: ["Git", "GitHub", "GitLab"],
+    practiced: ["Docker", "Agile / Scrum", "Jira", "Notion"],
+    proof: "Référent GitHub de l’équipe : règles, dépôts, aide aux collègues",
+  },
 ] as const;

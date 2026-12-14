@@ -17,11 +17,28 @@
   --color-line-strong: #c3cad4;
   --color-accent: #f5b02e;
   --color-accent-hover: #ffc550;
+  --color-chip: #16233f;
 }
 
 @layer base {
   html {
+    color-scheme: light dark;
     scroll-behavior: smooth;
+  }
+
+  /* Follows the system setting: only the tokens change. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background: #121a2a;
+      --color-card: #121a2a;
+      --color-surface: #0b111d;
+      --color-ink: #eef2f8;
+      --color-body: #c3cbd9;
+      --color-muted: #98a4b8;
+      --color-line: #27334b;
+      --color-line-strong: #4b5a76;
+      --color-chip: #2d4069;
+    }
   }
 
   h1,
@@ -43,7 +60,7 @@
 
   ::selection {
     background: var(--color-ink);
-    color: #ffffff;
+    color: var(--color-card);
   }
 }
 

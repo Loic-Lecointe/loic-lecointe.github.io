@@ -12,7 +12,7 @@ export function AboutSection() {
       id="a-propos"
       title="À propos"
       lead={profileConfig.motto}
-      tone="white"
+      tone="tinted"
     >
       <div className="grid items-start gap-10 lg:grid-cols-[22rem_1fr] lg:gap-16">
         <Image
@@ -46,10 +46,12 @@ export function AboutSection() {
             </div>
             <div className="sm:col-span-2">
               <h3 className={`${headingClass} text-ink`}>Et à côté</h3>
-              <p>
-                La batterie, apprise en autodidacte, le basket, la natation, la
-                musculation, et les jeux vidéo, à jouer et à créer.
-              </p>
+              <ul className="space-y-1">
+                <li>Je crée un jeu vidéo, Lullwake, avec Godot.</li>
+                <li>J’héberge chez moi mon propre Home Assistant.</li>
+                <li>Je joue de la batterie, apprise en autodidacte.</li>
+                <li>Je pratique le basket, la natation et la musculation.</li>
+              </ul>
             </div>
           </div>
         </div>
