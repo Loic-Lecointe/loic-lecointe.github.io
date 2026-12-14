@@ -1,25 +1,15 @@
 # Portfolio de Loïc Lecointe
 
-Refonte du portfolio professionnel de Loïc Lecointe, développeur full-stack et développeur R&D.
+Portfolio de Loïc Lecointe, développeur web full stack : https://loic-lecointe-portfolio.vercel.app
 
-## Objectifs
+Il présente mes projets, mon expérience et mes compétences. Deux applications d’entreprise confidentielles y sont montrées sous forme de démonstrations interactives simplifiées.
 
-- présenter mon expérience professionnelle et mes projets ;
-- démontrer mes compétences en développement full-stack ;
-- publier des études de cas techniques détaillées ;
-- proposer une expérience rapide, accessible et responsive ;
-- appliquer un niveau de qualité comparable à celui d’un projet professionnel.
-
-## Stack technique actuelle
+## Stack technique
 
 - Next.js avec App Router ;
 - React ;
 - TypeScript en mode strict ;
 - Tailwind CSS ;
-- shadcn/ui avec Base UI ;
-- next-themes ;
-- animation CSS du portrait (impression couche par couche) ;
-- GSAP + ScrollTrigger (frise d’expérience) ;
 - `next/og` (image Open Graph générée) et données structurées JSON-LD ;
 - GitHub Actions ;
 - Vercel.
@@ -28,7 +18,7 @@ Après chaque build, `npm run check:links` vérifie que les liens internes (sect
 
 ## Déploiement
 
-La nouvelle version est déployée sur Vercel :
+Le site est déployé sur Vercel :
 
 ```text
 https://loic-lecointe-portfolio.vercel.app
@@ -38,7 +28,7 @@ La branche `main` correspond à l’environnement de production.
 
 Les branches de travail et les pull requests génèrent automatiquement des déploiements de prévisualisation.
 
-L’ancienne version reste temporairement publiée depuis la branche `gh-pages`.
+L’ancienne adresse, https://loic-lecointe.github.io, redirige vers ce site depuis la branche `gh-pages`.
 
 ## Prérequis
 
@@ -137,7 +127,7 @@ L’ancien portfolio reste conservé dans Git :
 
 - branche d’archive : `archive/portfolio-v1` ;
 - tag de référence : `portfolio-v1-final` ;
-- branche de publication historique : `gh-pages`.
+- branche `gh-pages` : redirection vers le site actuel.
 
 ## Documentation technique
 
@@ -147,7 +137,7 @@ Les principales décisions d’architecture sont documentées dans :
 docs/decisions/
 ```
 
-L’inventaire des anciennes routes à préserver pendant la migration se trouve dans :
+L’inventaire des anciennes routes et leur redirection se trouvent dans :
 
 ```text
 docs/migration/anciennes-routes.md
@@ -155,6 +145,4 @@ docs/migration/anciennes-routes.md
 
 ## État du projet
 
-Le portfolio est complet : accueil, expériences, projets, compétences, formation, à propos et contact. Le CV téléchargeable se trouve dans `public/cv-loic-lecointe.pdf` et doit être remplacé à chaque mise à jour.
-
-Les pages détaillées de projets seront ajoutées progressivement.
+Le portfolio est complet. Le CV téléchargeable se trouve dans `public/cv-loic-lecointe.pdf` et doit être remplacé à chaque mise à jour.

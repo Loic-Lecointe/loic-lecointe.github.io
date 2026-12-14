@@ -1,39 +1,46 @@
-import { SectionHeading } from "@/components/home/section-heading";
-import { TechList } from "@/components/home/tech-list";
-import { skillGroups } from "@/data/skills";
+import { Section } from "@/components/home/section";
+import { practicedSkills, skillGroups } from "@/data/skills";
 
 export function SkillsSection() {
   return (
-    <section
+    <Section
       id="competences"
-      aria-labelledby="skills-title"
-      className="scroll-mt-16 border-b border-border"
+      title="Compétences"
+      lead="Les technologies avec lesquelles je suis à l’aise, et où je les ai utilisées."
+      tone="tinted"
     >
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <SectionHeading id="skills-title" title="Ma boîte à outils">
-          Un socle web moderne, un solide bagage .NET et une vraie culture du
-          logiciel industriel.
-        </SectionHeading>
+      <div className="grid gap-6 lg:grid-cols-3">
+        {skillGroups.map((group) => (
+          <div
+            key={group.title}
+            className="flex flex-col rounded-2xl border border-line bg-card p-6 lg:p-8"
+          >
+            <h3 className="text-lg leading-7 text-muted">{group.title}</h3>
+            <ul className="mt-3 mb-8 font-display text-2xl leading-10 font-semibold lg:text-[1.75rem] lg:leading-11">
+              {group.skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+            <p className="mt-auto border-t border-line pt-4 text-base leading-6 text-body">
+              {group.proof}
+            </p>
+          </div>
+        ))}
+      </div>
 
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((group) => (
+      <div className="mt-10 grid gap-3 md:grid-cols-[12rem_1fr]">
+        <h3 className="text-lg leading-8">Déjà pratiqué</h3>
+        <ul className="flex flex-wrap gap-2 text-base leading-6">
+          {practicedSkills.map((skill) => (
             <li
-              key={group.id}
-              className="flex flex-col bg-background p-6 sm:p-7"
+              key={skill}
+              className="rounded-md border border-line-strong px-3 py-1"
             >
-              <h3 className="text-lg font-semibold">{group.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {group.summary}
-              </p>
-              <TechList
-                items={group.technologies}
-                label={`Technologies : ${group.title}`}
-                className="mt-5"
-              />
+              {skill}
             </li>
           ))}
         </ul>
       </div>
-    </section>
+    </Section>
   );
 }

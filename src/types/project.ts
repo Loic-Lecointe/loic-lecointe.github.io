@@ -1,10 +1,9 @@
 export type Project = {
   slug: string;
   title: string;
-  context: "Professionnel" | "Personnel" | "Universitaire";
-  category: string;
   summary: string;
-  challenge?: string;
-  role?: string;
+  role: string;
+  status: string;
   technologies: readonly string[];
+  codeUrl?: string;
 };
