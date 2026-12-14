@@ -1,29 +1,28 @@
 import { ProjectCard } from "@/components/home/project-card";
-import { SectionHeading } from "@/components/home/section-heading";
-import { featuredProjects } from "@/data/projects";
+import {
+  PresalesDiagram,
+  RivetsDiagram,
+} from "@/components/home/project-diagrams";
+import { Section } from "@/components/home/section";
+import { otherProjects, presalesProject, rivetsProject } from "@/data/projects";
 
 export function ProjectsSection() {
   return (
-    <section
-      id="projets"
-      aria-labelledby="projects-title"
-      className="scroll-mt-16 border-b border-border bg-card/40"
-    >
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <SectionHeading id="projects-title" title="Projets choisis">
-          Des réalisations professionnelles, présentées sans données
-          confidentielles, et des projets personnels qui montrent ce que
-          j’explore en dehors du travail.
-        </SectionHeading>
-
-        <ul className="mt-10 divide-y divide-border border-y border-border">
-          {featuredProjects.map((project) => (
-            <li key={project.slug}>
-              <ProjectCard project={project} />
-            </li>
+    <Section id="projets" title="Projets">
+      <div className="space-y-6">
+        <ProjectCard project={presalesProject} diagram={<PresalesDiagram />} />
+        <ProjectCard project={rivetsProject} diagram={<RivetsDiagram />} />
+        <div className="grid gap-6 lg:grid-cols-2">
+          {otherProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
-        </ul>
+        </div>
       </div>
-    </section>
+      <p className="mt-8 max-w-2xl text-body">
+        En ce moment, j’apprends aussi le développement de jeux vidéo avec{" "}
+        <strong className="font-semibold">Lullwake</strong>, un roguelike 2D
+        sous Godot qui en est à ses débuts.
+      </p>
+    </Section>
   );
 }

@@ -3,60 +3,48 @@ import type { Experience } from "@/types/experience";
 export const professionalExperiences = [
   {
     id: "bflex-cdi",
-    period: "Août 2024 — sept. 2026",
-    duration: "2 ans",
-    role: "Développeur R&D",
+    period: "Août 2024 – sept. 2026",
     contract: "CDI",
-    company: "BFlex-Techno",
-    summary:
-      "Embauché à l’issue de mon alternance pour développer les projets web de l’équipe, en parallèle de ses logiciels industriels.",
-    responsibilities: [
-      "Application web d’avant-vente en Next.js, développée seul : le chargé d’affaires compose avec le client une démo sur mesure, module par module.",
-      "Site vitrine de l’équipe : développement en quasi-autonomie, design de plusieurs pages, animations 3D.",
-      "Maintenance et évolutions d’une application WPF en architecture MVVM.",
-      "Création d’objets Siemens WinCC Unified pour des interfaces opérateur (IHM).",
-    ],
-    environment: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Three.js",
-      "GSAP",
-      "C# / WPF",
-      "WinCC Unified",
-      "Jira",
+    title: "Développeur R&D, BFlex-Techno",
+    achievements: [
+      "Application d’avant-vente modulaire en Next.js : seul développeur.",
+      "Site vitrine de l’équipe en Next.js : seul développeur, design partagé avec un collègue.",
+      "Refonte et évolutions de l’application de suivi des rivets, en équipe.",
     ],
   },
   {
     id: "bflex-alternance",
-    period: "Sept. 2023 — août 2024",
-    duration: "1 an",
-    role: "Développeur R&D",
+    period: "Sept. 2023 – août 2024",
     contract: "Alternance",
-    company: "BFlex-Techno",
-    summary:
-      "Développement, dans une équipe de 3 à 4 personnes, d’une application de suivi qualité de rivets en temps réel.",
-    responsibilities: [
-      "Application WPF (MVVM) d’une dizaine de modules : caméras, graphiques, réception de données.",
-      "Conception et mise en place de la gestion des comptes utilisateurs et des licences.",
-      "Référent GitHub : règles et structure des dépôts, aide aux collègues débutants.",
+    title: "Développeur R&D, BFlex-Techno",
+    achievements: [
+      "Refonte complète de l’application de suivi des rivets en WPF et MVVM, en équipe.",
+      "Gestion des comptes utilisateurs et des licences.",
+      "Référent GitHub : règles, structure des dépôts, aide aux collègues.",
     ],
-    environment: ["C# / .NET", "WPF", "MVVM", "SQL", "GitHub"],
   },
   {
     id: "baron-stage",
-    period: "Avr. — juin 2023",
-    duration: "3 mois",
-    role: "Développeur R&D",
+    period: "Avril – juin 2023",
     contract: "Stage",
-    company: "Baron Groupe",
-    summary:
-      "Premier poste en équipe R&D, centré sur l’audit d’une application existante.",
-    responsibilities: [
-      "Audit de la première version de l’application d’analyse et de tri de rivets.",
-      "Étude des bonnes pratiques de conception, d’organisation et de développement.",
+    title: "Développeur R&D, Baron Groupe",
+    achievements: [
+      "Audit de la première version de l’application de suivi des rivets.",
     ],
-    environment: ["C# / .NET", "WPF"],
   },
 ] satisfies readonly Experience[];
+
+export const auditStory = [
+  {
+    period: "2023, stage",
+    text: "J’audite la première version de l’application de suivi des rivets, encore sans architecture claire.",
+  },
+  {
+    period: "2023 – 2024, alternance",
+    text: "À la suite de cet audit, l’équipe revoit tout : conception, MVVM, organisation GitHub. Je participe à la refonte.",
+  },
+  {
+    period: "2024 – 2026, CDI",
+    text: "Je poursuis ses évolutions avec l’équipe, en parallèle des projets web.",
+  },
+] as const;

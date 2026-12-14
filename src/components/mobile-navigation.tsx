@@ -47,15 +47,15 @@ export function MobileNavigation() {
             ? "Fermer le menu de navigation"
             : "Ouvrir le menu de navigation"
         }
-        className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-muted focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="inline-flex size-11 items-center justify-center rounded-lg border border-line-strong transition-colors hover:border-ink"
         onClick={() => {
           setIsOpen((currentValue) => !currentValue);
         }}
       >
         {isOpen ? (
-          <XIcon aria-hidden="true" className="size-4" />
+          <XIcon aria-hidden="true" className="size-5" />
         ) : (
-          <ListIcon aria-hidden="true" className="size-4" />
+          <ListIcon aria-hidden="true" className="size-5" />
         )}
       </button>
 
@@ -63,14 +63,14 @@ export function MobileNavigation() {
         <nav
           id="mobile-navigation"
           aria-label="Navigation mobile"
-          className="absolute inset-x-0 top-full border-b border-border bg-background shadow-lg"
+          className="absolute inset-x-0 top-full border-b border-line bg-card shadow-lg"
         >
-          <ul className="mx-auto grid max-w-6xl gap-1 px-4 py-4 sm:px-6">
+          <ul className="container-page grid gap-1 py-4">
             {navigationItems.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block rounded-md border border-transparent px-3 py-3 text-sm font-medium text-foreground transition-colors hover:border-border hover:bg-muted focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="block rounded-lg py-3 font-medium transition-colors hover:text-muted"
                   onClick={closeNavigation}
                 >
                   {item.label}

@@ -1,28 +1,24 @@
 export const profileConfig = {
   name: "Loïc Lecointe",
-  role: "Développeur full stack",
-
-  availability: {
-    status: "Disponible immédiatement",
-    target: "CDI de développeur full stack",
-    area: "Hauts-de-France ou télétravail",
-  },
-
-  headline: "Du site web animé au logiciel d’atelier.",
+  role: "Développeur web full stack",
 
   introduction:
-    "Trois ans en R&D industrielle, en alternance puis en CDI. J’ai mené seul plusieurs projets, de la conception au développement, en web (React, Next.js) comme en logiciel métier (C#, WPF). Je recherche un poste de développeur full stack, front-end, web ou logiciel.",
+    "Trois ans en R&D industrielle, alternance comprise : applications web en Next.js et logiciel métier en C# et WPF. Je cherche un CDI dans une équipe de développement avec qui construire et progresser.",
+
+  facts: [
+    {
+      label: "Recherche",
+      value: "CDI, développeur web, full stack ou front-end",
+    },
+    { label: "Lieu", value: "Autour de Dunkerque, ou Lille avec télétravail" },
+    { label: "Disponibilité", value: "Immédiate" },
+  ],
+
+  about:
+    "Je prends le temps de comprendre le problème et de faire des essais avant de construire. Je cherche maintenant une équipe de développement où partager ces choix et progresser.",
 
   githubUrl: "https://github.com/Loic-Lecointe",
   linkedinUrl: "https://www.linkedin.com/in/lo%C3%AFc-lecointe-0bba70250/",
   email: "loic.lecointe9@gmail.com",
-  location: "Saint-Omer (62)",
-  mobility: "Véhiculé, permis A2 et B",
   cvUrl: "/cv-loic-lecointe.pdf",
-
-  facts: [
-    { value: "3 ans", label: "en R&D industrielle" },
-    { value: "Bac+3", label: "BUT Informatique, Lille" },
-    { value: "Web + .NET", label: "Next.js, React, C# / WPF" },
-  ],
 } as const;

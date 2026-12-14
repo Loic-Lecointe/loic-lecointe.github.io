@@ -1,75 +1,42 @@
 import type { Project } from "@/types/project";
 
-export const featuredProjects = [
+export const presalesProject: Project = {
+  slug: "application-avant-vente",
+  title: "Application d’avant-vente modulaire",
+  summary:
+    "Chaque client a des besoins différents. Plutôt que de repartir de zéro, le chargé d’affaires assemble et configure des modules réutilisables.",
+  role: "Seul développeur : interface, base de données et connexion avec l’Active Directory de l’entreprise.",
+  status: "Encore en développement à mon départ.",
+  technologies: "Next.js, React, TypeScript",
+};
+
+export const rivetsProject: Project = {
+  slug: "suivi-qualite-rivets",
+  title: "Suivi qualité de rivets",
+  summary:
+    "Les opérateurs suivent en continu les rivets qui passent dans la machine : bons, mauvais, et pour quel défaut.",
+  role: "Conception et développement en équipe, comptes utilisateurs et licences, organisation GitHub. La vision était gérée par un collègue.",
+  status: "Livrée à un client.",
+  technologies: "C#, .NET, WPF, MVVM",
+};
+
+export const otherProjects: readonly Project[] = [
   {
-    slug: "application-avant-vente",
-    title: "Application web d’avant-vente",
-    context: "Professionnel",
-    category: "Application web",
+    slug: "site-vitrine",
+    title: "Site vitrine de l’équipe",
     summary:
-      "Un outil avec lequel le chargé d’affaires compose, avec le client, une démo sur mesure, module par module.",
-    role: "Développement mené seul, pendant mon CDI.",
-    technologies: ["Next.js", "React"],
-  },
-  {
-    slug: "suivi-qualite-rivets",
-    title: "Suivi qualité des rivets en temps réel",
-    context: "Professionnel",
-    category: "Logiciel industriel",
-    summary:
-      "Une application desktop qui suit la qualité des rivets en temps réel : une dizaine de modules, dont les caméras, les graphiques et la réception de données.",
-    challenge:
-      "Afficher des mesures en temps réel sans bloquer l’interface, et garder un historique exploitable par le service qualité.",
-    role: "Développée pendant mon alternance, dans une équipe de 3 à 4 personnes. J’ai conçu et mis en place la gestion des comptes utilisateurs et des licences.",
-    technologies: ["C# / .NET", "WPF", "MVVM", "SQL"],
-  },
-  {
-    slug: "site-vitrine-3d",
-    title: "Site vitrine animé en 3D",
-    context: "Professionnel",
-    category: "Web et animation",
-    summary:
-      "Un site de présentation en Next.js dont les animations 3D et les transitions suivent le scroll.",
-    challenge:
-      "Rendre des scènes WebGL fluides sur mobile tout en gardant un bon référencement.",
-    role: "Développement en quasi-autonomie, design de plusieurs pages et animations 3D.",
-    technologies: ["Next.js", "React", "Tailwind CSS", "Three.js", "GSAP"],
-  },
-  {
-    slug: "roguelike-godot",
-    title: "Jeu vidéo roguelike 2D",
-    context: "Personnel",
-    category: "Jeu vidéo, en cours de développement",
-    summary: "Un roguelike en 2D que je développe sous Godot.",
-    technologies: ["Godot"],
+      "Présentation de l’équipe R&D avec des animations 3D au défilement.",
+    role: "Seul développeur, design partagé avec un collègue.",
+    status: "Développé, non publié.",
+    technologies: "Next.js, Tailwind CSS, Three.js, GSAP",
   },
   {
     slug: "rimcolony-manager",
     title: "RimColony Manager",
-    context: "Personnel",
-    category: "Application full stack",
     summary:
-      "Une application pour gérer les colons d’une partie de RimWorld : compétences, priorités de travail et affectations.",
-    challenge:
-      "Modéliser des données très liées entre elles et garder une interface rapide à utiliser.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "Vitest",
-      "Playwright",
-    ],
+      "Gestion des colons d’une partie de RimWorld : compétences, priorités et affectations.",
+    role: "Projet personnel.",
+    status: "Prototype fonctionnel, en pause.",
+    technologies: "Next.js, TypeScript, Prisma, PostgreSQL",
   },
-  {
-    slug: "palletisation-apprentissage-renforcement",
-    title: "Palettisation par apprentissage par renforcement",
-    context: "Personnel",
-    category: "Intelligence artificielle",
-    summary:
-      "Un agent entraîné à placer des colis sur une palette de façon compacte et stable.",
-    challenge:
-      "Concevoir l’environnement, la fonction de récompense et les métriques de qualité du placement.",
-    technologies: ["Python", "Gymnasium", "Stable-Baselines3", "PPO"],
-  },
-] satisfies readonly Project[];
+];

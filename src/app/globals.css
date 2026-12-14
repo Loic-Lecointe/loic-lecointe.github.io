@@ -1,88 +1,22 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
+/* Papier clair, encre marine et une touche d’ambre, comme sur le CV. */
 @theme inline {
-  --font-heading: var(--font-display);
   --font-display: var(--font-archivo);
   --font-sans: var(--font-plex-sans);
-  --color-signal: var(--signal);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Clair : papier bleuté, encre graphite, ambre foncé lisible sur fond clair. */
-:root {
-  --background: #f3f5f8;
-  --foreground: #0f1722;
-  --card: #ffffff;
-  --card-foreground: #0f1722;
-  --popover: #ffffff;
-  --popover-foreground: #0f1722;
-  --primary: #8f5b00;
-  --primary-foreground: #ffffff;
-  --secondary: #e7ebf1;
-  --secondary-foreground: #0f1722;
-  --muted: #e7ebf1;
-  --muted-foreground: #4f5e70;
-  --accent: #e7ebf1;
-  --accent-foreground: #0f1722;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #d4dbe4;
-  --input: #d4dbe4;
-  --ring: #8f5b00;
-  --signal: #12865a;
-  --grid-line: rgb(15 23 34 / 6%);
-  --radius: 0.5rem;
-}
-
-/* Sombre (par défaut) : graphite d’atelier, ambre de signalisation, vert d’état. */
-.dark {
-  --background: #0f1722;
-  --foreground: #e4eaf2;
-  --card: #152031;
-  --card-foreground: #e4eaf2;
-  --popover: #152031;
-  --popover-foreground: #e4eaf2;
-  --primary: #f0b23e;
-  --primary-foreground: #0f1722;
-  --secondary: #1b2839;
-  --secondary-foreground: #e4eaf2;
-  --muted: #1b2839;
-  --muted-foreground: #96a5b8;
-  --accent: #1f2e42;
-  --accent-foreground: #e4eaf2;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: #24344a;
-  --input: #2b3d55;
-  --ring: #f0b23e;
-  --signal: #3fcf8e;
-  --grid-line: rgb(228 234 242 / 5%);
+@theme {
+  --color-background: #f7f8f9;
+  --color-card: #ffffff;
+  --color-surface: #eef0f3;
+  --color-ink: #1b2436;
+  --color-ink-hover: #2c3850;
+  --color-body: #3a4558;
+  --color-muted: #586377;
+  --color-line: #dfe3e8;
+  --color-line-strong: #c3cad4;
+  --color-accent: #c98a1b;
 }
 
 @layer base {
@@ -90,115 +24,68 @@
     scroll-behavior: smooth;
   }
 
-  body {
-    background: var(--background);
-  }
-
   h1,
   h2,
   h3 {
     font-family: var(--font-display), sans-serif;
-    font-stretch: 115%;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--primary);
-    color: var(--primary-foreground);
+    background: var(--color-ink);
+    color: #ffffff;
   }
 }
 
-@utility bg-blueprint {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    max-width: 70rem;
+    padding-inline: 1.25rem;
 
-@keyframes signal-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--signal) 55%, transparent);
+    @media (width >= 48rem) {
+      padding-inline: 2rem;
+    }
   }
-  50% {
-    box-shadow: 0 0 0 6px color-mix(in oklab, var(--signal) 0%, transparent);
-  }
-}
 
-@utility animate-signal {
-  animation: signal-pulse 2.4s ease-in-out infinite;
+  .button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0.5rem;
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+    font-weight: 500;
+    transition:
+      background-color 150ms,
+      border-color 150ms;
+  }
+
+  .button:hover {
+    border-color: var(--color-ink);
+  }
+
+  .button-primary {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #ffffff;
+  }
+
+  .button-primary:hover {
+    background: var(--color-ink-hover);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .animate-signal {
-    animation: none;
-  }
-}
-
-/*
- * Portrait du hero « imprimé » couche par couche, comme sur une imprimante 3D :
- * l’image se révèle par paliers de bas en haut, suivie par une tête d’impression
- * ambre. Animation CSS pure : aucun JavaScript, rien de masqué si elle ne joue pas.
- */
-@keyframes portrait-print {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes portrait-settle {
-  from {
-    scale: 1.06;
-    filter: saturate(0.2) brightness(1.15);
-  }
-  to {
-    scale: 1;
-    filter: none;
-  }
-}
-
-@keyframes print-head {
-  from {
-    top: 100%;
-  }
-  to {
-    top: 0%;
-  }
-}
-
-@keyframes print-head-off {
-  to {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .portrait-print {
-    animation: portrait-print 2.2s steps(36, end) 0.35s both;
-  }
-
-  .portrait-print-image {
-    animation: portrait-settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 2.4s both;
-  }
-
-  .portrait-print-head {
-    position: absolute;
-    inset-inline: 0;
-    height: 2px;
-    background: var(--primary);
-    box-shadow:
-      0 0 12px 2px color-mix(in oklab, var(--primary) 70%, transparent),
-      0 0 40px 6px color-mix(in oklab, var(--primary) 30%, transparent);
-    pointer-events: none;
-    animation:
-      print-head 2.2s steps(36, end) 0.35s both,
-      print-head-off 0.4s ease-out 2.55s both;
   }
 }

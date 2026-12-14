@@ -1,15 +1,13 @@
 import { profileConfig } from "@/config/profile";
 
 export function SiteFooter() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+    <footer className="border-t border-white/15 bg-ink py-6 text-sm text-white/75">
+      <div className="container-page flex flex-col gap-2 md:flex-row md:justify-between">
         <p>
-          © {currentYear} {profileConfig.name}
+          © {new Date().getFullYear()} {profileConfig.name}
         </p>
-        <p>Conçu et développé avec Next.js, Tailwind CSS et GSAP.</p>
+        <p>Conçu et développé avec Next.js et Tailwind CSS</p>
       </div>
     </footer>
   );

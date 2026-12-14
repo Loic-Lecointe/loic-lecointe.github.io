@@ -16,10 +16,6 @@ Refonte du portfolio professionnel de Loïc Lecointe, développeur full-stack et
 - React ;
 - TypeScript en mode strict ;
 - Tailwind CSS ;
-- shadcn/ui avec Base UI ;
-- next-themes ;
-- animation CSS du portrait (impression couche par couche) ;
-- GSAP + ScrollTrigger (frise d’expérience) ;
 - `next/og` (image Open Graph générée) et données structurées JSON-LD ;
 - GitHub Actions ;
 - Vercel.
@@ -155,6 +151,6 @@ docs/migration/anciennes-routes.md
 
 ## État du projet
 
-Le portfolio est complet : accueil, expériences, projets, compétences, formation, à propos et contact. Le CV téléchargeable se trouve dans `public/cv-loic-lecointe.pdf` et doit être remplacé à chaque mise à jour.
+Le portfolio est complet : accueil, expérience, projets, compétences, à propos et contact. Le CV téléchargeable se trouve dans `public/cv-loic-lecointe.pdf` et doit être remplacé à chaque mise à jour.
 
 Les pages détaillées de projets seront ajoutées progressivement.
