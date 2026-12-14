@@ -4,8 +4,7 @@ export type Project = {
   context: "Professionnel" | "Personnel" | "Universitaire";
   category: string;
   summary: string;
-  challenge: string;
-  outcome?: string;
+  challenge?: string;
+  role?: string;
   technologies: readonly string[];
-  href?: string;
 };

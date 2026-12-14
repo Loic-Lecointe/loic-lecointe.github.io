@@ -11,6 +11,7 @@ export const aboutProfile = {
     "Batterie en autodidacte",
     "Jeux vidéo : MMORPG, MOBA, FPS",
     "Impression 3D",
+    "Domotique : Home Assistant auto-hébergé",
   ],
 
   languages: [

@@ -33,15 +33,17 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.summary}
         </p>
 
-        <dl className="mt-5 space-y-3 text-[0.9375rem] leading-6">
-          <div>
-            <dt className="font-medium text-foreground">Le défi</dt>
-            <dd className="text-muted-foreground">{project.challenge}</dd>
-          </div>
-          {project.outcome ? (
+        <dl className="mt-5 space-y-3 text-[0.9375rem] leading-6 empty:hidden">
+          {project.challenge ? (
+            <div>
+              <dt className="font-medium text-foreground">Le défi</dt>
+              <dd className="text-muted-foreground">{project.challenge}</dd>
+            </div>
+          ) : null}
+          {project.role ? (
             <div>
               <dt className="font-medium text-foreground">Mon rôle</dt>
-              <dd className="text-muted-foreground">{project.outcome}</dd>
+              <dd className="text-muted-foreground">{project.role}</dd>
             </div>
           ) : null}
         </dl>
