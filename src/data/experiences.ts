@@ -31,7 +31,7 @@ export const professionalExperiences = [
     story:
       "Je poursuis les évolutions de l’application avec l’équipe, en parallèle des projets web.",
     achievements: [
-      "Application d’avant-vente modulaire en Next.js : seul développeur.",
+      "Application d’avant‑vente modulaire en Next.js : seul développeur.",
       "Site vitrine de l’équipe en Next.js : seul développeur, design partagé avec un collègue.",
     ],
   },

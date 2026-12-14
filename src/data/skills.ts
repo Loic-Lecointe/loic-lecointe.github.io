@@ -24,7 +24,7 @@ export const strengths = [
 
 export const skillGroups = [
   {
-    title: "Front-end",
+    title: "Front‑end",
     fluent: [
       "React",
       "Next.js",
@@ -34,10 +34,10 @@ export const skillGroups = [
       "Tailwind CSS",
     ],
     practiced: ["Three.js", "GSAP"],
-    proof: "Application d’avant-vente, site vitrine, RimColony et ce portfolio",
+    proof: "Application d’avant‑vente, site vitrine, RimColony et ce portfolio",
   },
   {
-    title: "Back-end et logiciel",
+    title: "Back‑end et logiciel",
     fluent: ["C#", ".NET", "WPF", "XAML", "MVVM"],
     practiced: ["Node.js", "Java", "Spring", "Python"],
     proof: "Suivi qualité de rivets, avec ses comptes utilisateurs et licences",
@@ -46,12 +46,12 @@ export const skillGroups = [
     title: "Bases de données",
     fluent: ["SQL"],
     practiced: ["PostgreSQL", "MySQL", "MongoDB"],
-    proof: "Application d’avant-vente et RimColony",
+    proof: "Application d’avant‑vente et RimColony",
   },
   {
     title: "Outils et méthodes",
-    fluent: ["Git", "GitHub", "GitLab"],
-    practiced: ["Docker", "Agile / Scrum", "Jira", "Notion"],
+    fluent: ["Git", "GitHub", "GitLab", "Agile / Scrum"],
+    practiced: ["Docker", "Jira", "Notion"],
     proof: "Référent GitHub de l’équipe : règles, dépôts, aide aux collègues",
   },
 ] as const;

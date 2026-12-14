@@ -37,7 +37,7 @@ function WorkLink({ project, className, children }: WorkLinkProps) {
   return (
     <Link
       href={`/#${project.slug}`}
-      className={`group flex flex-col overflow-hidden rounded-xl bg-white text-[#16233f] dark:bg-[#0e1626] dark:text-white ${className ?? ""}`}
+      className={`preview group flex flex-col overflow-hidden rounded-xl bg-white text-[#16233f] dark:bg-[#0e1626] dark:text-white ${className ?? ""}`}
     >
       {children}
       <span className="border-t border-[#d9e0ea] px-4 py-2.5 text-[0.9375rem] leading-5 font-medium underline-offset-4 group-hover:underline dark:border-line">
@@ -119,12 +119,19 @@ export function HeroSection() {
             </span>
           </WorkLink>
           <WorkLink project={rivetsProject}>
-            <span className="grid flex-1 grid-cols-3 items-center bg-[#edf1f7] p-4 dark:bg-[#213a5f]">
-              <Rivet defect={null} />
-              <span className="rounded-lg bg-accent py-3">
-                <Rivet defect="tige tordue" />
+            <span className="flex flex-1 items-center bg-[#edf1f7] p-4 dark:bg-[#213a5f]">
+              <span className="relative grid w-full grid-cols-3 py-3">
+                <span className="rivet-check absolute inset-y-0 left-1/3 w-1/3 rounded-lg bg-accent" />
+                <span className="relative">
+                  <Rivet defect={null} />
+                </span>
+                <span className="relative">
+                  <Rivet defect="tige tordue" />
+                </span>
+                <span className="relative">
+                  <Rivet defect={null} />
+                </span>
               </span>
-              <Rivet defect={null} />
             </span>
           </WorkLink>
         </nav>

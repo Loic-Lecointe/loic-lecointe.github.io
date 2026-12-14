@@ -50,7 +50,7 @@ export function AboutSection() {
                 <li>Je crée un jeu vidéo, Lullwake, avec Godot.</li>
                 <li>J’héberge chez moi mon propre Home Assistant.</li>
                 <li>Je joue de la batterie, apprise en autodidacte.</li>
-                <li>Je pratique le basket, la natation et la musculation.</li>
+                <li>Je pratique la natation et la musculation.</li>
               </ul>
             </div>
           </div>

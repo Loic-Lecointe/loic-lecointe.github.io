@@ -16,7 +16,6 @@ const archivo = Archivo({
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
 export const viewport: Viewport = {
@@ -89,6 +88,19 @@ const personJsonLd = {
   sameAs: [profileConfig.githubUrl, profileConfig.linkedinUrl],
 };
 
+// Runs before the first paint: the visitor's choice, or else the system theme.
+const themeScript = `(function () {
+  var system = matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (error) {}
+    document.documentElement.dataset.theme =
+      saved === "dark" || saved === "light" ? saved : system.matches ? "dark" : "light";
+  }
+  apply();
+  system.addEventListener("change", apply);
+})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -96,7 +108,14 @@ export default function RootLayout({
 }>) {
   return (
     // Theme variables resolve on :root, so the font variables must live there.
-    <html lang="fr" className={`${plexSans.variable} ${archivo.variable}`}>
+    <html
+      lang="fr"
+      className={`${plexSans.variable} ${archivo.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-svh flex-col bg-background font-sans text-[1.0625rem] leading-7 text-ink antialiased">
         <script
           type="application/ld+json"
