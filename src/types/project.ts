@@ -4,5 +4,6 @@ export type Project = {
   summary: string;
   role: string;
   status: string;
-  technologies: string;
+  technologies: readonly string[];
+  codeUrl?: string;
 };

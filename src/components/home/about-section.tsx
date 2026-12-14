@@ -1,36 +1,57 @@
+import Image from "next/image";
+
 import { Section } from "@/components/home/section";
 import { profileConfig } from "@/config/profile";
 import { educationEntries } from "@/data/education";
 
-const headingClass = "mb-2 text-[1.0625rem] text-ink";
+const headingClass = "mb-2 text-lg";
 
 export function AboutSection() {
   return (
-    <Section id="a-propos" title="À propos">
-      <p className="max-w-3xl text-[1.1875rem] leading-[1.875rem] lg:text-[1.375rem] lg:leading-[2.125rem]">
-        {profileConfig.about}
-      </p>
-      <div className="mt-10 grid gap-8 border-t border-line pt-8 text-base leading-6 text-body md:grid-cols-3">
+    <Section
+      id="a-propos"
+      title="À propos"
+      lead={profileConfig.motto}
+      tone="white"
+    >
+      <div className="grid items-start gap-10 lg:grid-cols-[22rem_1fr] lg:gap-16">
+        <Image
+          src="/loic-lecointe.jpg"
+          alt="Loïc Lecointe, souriant, dans un atelier"
+          width={1077}
+          height={808}
+          sizes="(min-width: 1024px) 34rem, 92vw"
+          className="aspect-[4/3] w-full rounded-2xl object-cover object-[20%_30%] lg:aspect-square"
+        />
         <div>
-          <h3 className={headingClass}>Formation</h3>
-          <ul className="space-y-2">
-            {educationEntries.map((entry) => (
-              <li key={entry.id}>
-                {entry.degree}
-                <span className="block text-muted">{entry.period}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 className={headingClass}>Langues</h3>
-          <p>Français, langue maternelle</p>
-          <p className="mt-1">Anglais B1, lu et écrit</p>
-        </div>
-        <div>
-          <h3 className={headingClass}>En dehors du travail</h3>
-          <p>Natation, musculation et basket</p>
-          <p className="mt-1">Batterie en autodidacte, jeux vidéo</p>
+          <p className="max-w-2xl text-lg leading-8 text-body">
+            {profileConfig.about}
+          </p>
+          <div className="mt-8 grid gap-8 border-t border-line pt-8 text-base leading-6 text-body sm:grid-cols-2">
+            <div>
+              <h3 className={`${headingClass} text-ink`}>Formation</h3>
+              <ul className="space-y-2">
+                {educationEntries.map((entry) => (
+                  <li key={entry.id}>
+                    {entry.degree}
+                    <span className="block text-muted">{entry.period}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className={`${headingClass} text-ink`}>Langues</h3>
+              <p>Français, langue maternelle</p>
+              <p className="mt-1">Anglais B1, lu et écrit</p>
+            </div>
+            <div className="sm:col-span-2">
+              <h3 className={`${headingClass} text-ink`}>Et à côté</h3>
+              <p>
+                La batterie, apprise en autodidacte, le basket, la natation, la
+                musculation, et les jeux vidéo, à jouer et à créer.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </Section>

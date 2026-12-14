@@ -1,61 +1,135 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DownloadSimpleIcon } from "@phosphor-icons/react/ssr";
+import {
+  BriefcaseIcon,
+  CalendarCheckIcon,
+  DownloadSimpleIcon,
+  MapPinIcon,
+} from "@phosphor-icons/react/ssr";
 
+import {
+  CameraPreview,
+  CommunicationPreview,
+  Rivet,
+} from "@/components/home/project-art";
 import { profileConfig } from "@/config/profile";
+import {
+  presalesProject,
+  rimcolonyProject,
+  rivetsProject,
+} from "@/data/projects";
+import type { Project } from "@/types/project";
+
+const facts = [
+  { Icon: BriefcaseIcon, text: profileConfig.contract },
+  { Icon: MapPinIcon, text: profileConfig.location },
+  { Icon: CalendarCheckIcon, text: profileConfig.availability },
+];
+
+type WorkLinkProps = {
+  project: Project;
+  className?: string;
+  children: React.ReactNode;
+};
+
+function WorkLink({ project, className, children }: WorkLinkProps) {
+  return (
+    <Link
+      href={`/#${project.slug}`}
+      className={`group flex flex-col overflow-hidden rounded-xl bg-white text-[#16233f] ${className ?? ""}`}
+    >
+      {children}
+      <span className="border-t border-[#d9e0ea] px-4 py-2.5 text-[0.9375rem] leading-5 font-medium underline-offset-4 group-hover:underline">
+        {project.title}
+      </span>
+    </Link>
+  );
+}
 
 export function HeroSection() {
   return (
-    <section id="accueil" aria-labelledby="hero-title" className="scroll-mt-16">
-      <div className="border-b border-line bg-card">
-        <div className="container-page grid items-center gap-10 py-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] lg:gap-18 lg:py-18">
-          <div>
-            <h1
-              id="hero-title"
-              className="text-[2.625rem] leading-[1.1] tracking-tight sm:text-[3.5rem]"
-            >
-              {profileConfig.name}
-            </h1>
-            <p className="mt-5 text-[1.375rem] leading-8 font-medium before:mb-5 before:block before:h-[3px] before:w-10 before:bg-accent">
-              {profileConfig.role}
+    <section
+      id="accueil"
+      aria-labelledby="hero-title"
+      className="dark-panel scroll-mt-16 bg-card text-ink"
+    >
+      <div className="container-page grid items-center gap-12 py-14 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:py-16">
+        <div>
+          <div className="flex items-center gap-4">
+            <Image
+              src="/loic-lecointe.jpg"
+              alt=""
+              width={1077}
+              height={808}
+              sizes="10rem"
+              className="size-16 rounded-full object-cover object-[16%_0%]"
+            />
+            <p className="leading-6">
+              <span className="block font-semibold">{profileConfig.name}</span>
+              <span className="text-body">{profileConfig.role}</span>
             </p>
-            <p className="mt-4 max-w-xl text-lg leading-[1.875rem] text-muted">
-              {profileConfig.introduction}
-            </p>
+          </div>
+          <h1
+            id="hero-title"
+            className="mt-7 text-[2.375rem] leading-[1.08] tracking-tight sm:text-[3.25rem]"
+          >
+            {profileConfig.headline}
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-[1.875rem] text-body">
+            {profileConfig.introduction}
+          </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/#contact" className="button button-primary">
-                Me contacter
-              </Link>
-              <a href={profileConfig.cvUrl} download className="button">
-                <DownloadSimpleIcon aria-hidden="true" className="size-4" />
-                Télécharger le CV
-              </a>
-            </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/#contact" className="button button-primary">
+              Me contacter
+            </Link>
+            <a href={profileConfig.cvUrl} download className="button">
+              <DownloadSimpleIcon aria-hidden="true" className="size-4" />
+              Télécharger le CV
+            </a>
           </div>
 
-          {/* The portrait is cropped from a landscape photo, so it needs a wider source. */}
-          <Image
-            src="/loic-lecointe.jpg"
-            alt="Portrait de Loïc Lecointe, souriant, dans un atelier"
-            width={1077}
-            height={808}
-            priority
-            sizes="(min-width: 1024px) 37rem, 145vw"
-            className="aspect-[1/1.08] w-full rounded-xl object-cover object-[24%_30%]"
-          />
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] leading-6 text-body">
+            {facts.map(({ Icon, text }) => (
+              <li key={text} className="flex items-center gap-2">
+                <Icon aria-hidden="true" className="size-4.5 shrink-0" />
+                {text}
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
 
-      <div className="border-b border-line">
-        <dl className="container-page grid gap-4 py-6 md:grid-cols-[1.2fr_1.2fr_0.6fr] md:gap-8">
-          {profileConfig.facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="text-sm text-muted">{fact.label}</dt>
-              <dd className="mt-1 leading-6 font-medium">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <nav
+          aria-label="Aperçu des projets"
+          className="grid grid-cols-2 gap-3 sm:gap-4"
+        >
+          <WorkLink project={rimcolonyProject} className="col-span-2">
+            <Image
+              src="/rimcolony.webp"
+              alt=""
+              width={1920}
+              height={1290}
+              priority
+              sizes="(min-width: 1024px) 38rem, 92vw"
+              className="aspect-[16/9] w-full object-cover object-top"
+            />
+          </WorkLink>
+          <WorkLink project={presalesProject}>
+            <span className="flex flex-1 flex-col justify-center gap-2 bg-[#edf1f7] p-4">
+              <CameraPreview />
+              <CommunicationPreview />
+            </span>
+          </WorkLink>
+          <WorkLink project={rivetsProject}>
+            <span className="grid flex-1 grid-cols-3 items-center bg-[#edf1f7] p-4">
+              <Rivet defect={null} />
+              <span className="rounded-lg bg-accent py-3">
+                <Rivet defect="tige tordue" />
+              </span>
+              <Rivet defect={null} />
+            </span>
+          </WorkLink>
+        </nav>
       </div>
     </section>
   );

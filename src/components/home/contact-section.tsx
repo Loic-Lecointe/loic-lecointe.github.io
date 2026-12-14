@@ -1,39 +1,39 @@
 import {
   DownloadSimpleIcon,
+  EnvelopeSimpleIcon,
   GithubLogoIcon,
   LinkedinLogoIcon,
 } from "@phosphor-icons/react/ssr";
 
 import { profileConfig } from "@/config/profile";
 
-const linkClass = "button border-white/30 hover:border-white";
-
 export function ContactSection() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="mt-20 scroll-mt-16 bg-ink py-16 text-white lg:mt-24 lg:py-18"
+      className="dark-panel scroll-mt-16 bg-card py-18 text-ink lg:py-28"
     >
       <div className="container-page">
         <h2
           id="contact-title"
-          className="text-[1.75rem] leading-tight tracking-tight lg:text-[2.125rem]"
+          className="max-w-3xl text-[2.25rem] leading-tight tracking-tight lg:text-[3.25rem]"
         >
-          Discutons de votre équipe
+          Vous recrutez un développeur&nbsp;?
         </h2>
-        <p className="mt-3 text-white/75">
-          Je suis basé à Loon-Plage, près de Dunkerque, et disponible
-          immédiatement.
+        <p className="mt-3 max-w-2xl text-lg leading-7 text-body lg:text-xl lg:leading-8">
+          Full stack, web ou front-end, en CDI. J’habite à Loon-Plage, près de
+          Dunkerque, et je suis disponible immédiatement.
         </p>
         <a
           href={`mailto:${profileConfig.email}`}
-          className="my-7 inline-block font-display text-[1.1875rem] font-semibold underline decoration-accent decoration-2 underline-offset-8 sm:text-[1.625rem]"
+          className="button button-primary mt-9 sm:min-h-14 sm:px-7 sm:text-xl"
         >
+          <EnvelopeSimpleIcon aria-hidden="true" className="size-5" />
           {profileConfig.email}
         </a>
-        <div className="flex flex-wrap gap-3">
-          <a href={profileConfig.cvUrl} download className={linkClass}>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a href={profileConfig.cvUrl} download className="button">
             <DownloadSimpleIcon aria-hidden="true" className="size-4" />
             Télécharger le CV
           </a>
@@ -41,7 +41,7 @@ export function ContactSection() {
             href={profileConfig.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            className={linkClass}
+            className="button"
           >
             <LinkedinLogoIcon aria-hidden="true" className="size-4" />
             LinkedIn
@@ -50,7 +50,7 @@ export function ContactSection() {
             href={profileConfig.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className={linkClass}
+            className="button"
           >
             <GithubLogoIcon aria-hidden="true" className="size-4" />
             GitHub

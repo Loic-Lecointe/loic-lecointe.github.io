@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
-/* Papier clair, encre marine et une touche d’ambre, comme sur le CV. */
+/* Marine et ambre, comme sur le CV. Le marine ouvre et ferme la page. */
 @theme inline {
   --font-display: var(--font-archivo);
   --font-sans: var(--font-plex-sans);
 }
 
 @theme {
-  --color-background: #f7f8f9;
+  --color-background: #ffffff;
   --color-card: #ffffff;
-  --color-surface: #eef0f3;
-  --color-ink: #1b2436;
-  --color-ink-hover: #2c3850;
-  --color-body: #3a4558;
-  --color-muted: #586377;
-  --color-line: #dfe3e8;
+  --color-surface: #edf1f7;
+  --color-ink: #16233f;
+  --color-body: #38445a;
+  --color-muted: #55617a;
+  --color-line: #d9e0ea;
   --color-line-strong: #c3cad4;
-  --color-accent: #c98a1b;
+  --color-accent: #f5b02e;
+  --color-accent-hover: #ffc550;
 }
 
 @layer base {
@@ -32,8 +32,12 @@
     text-wrap: balance;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
 
@@ -46,12 +50,22 @@
 @layer components {
   .container-page {
     margin-inline: auto;
-    max-width: 70rem;
+    max-width: 76rem;
     padding-inline: 1.25rem;
 
     @media (width >= 48rem) {
       padding-inline: 2rem;
     }
+  }
+
+  /* Same components on a dark background: only the tokens change. */
+  .dark-panel {
+    --color-card: #16233f;
+    --color-ink: #ffffff;
+    --color-body: #d5dae3;
+    --color-muted: #aab4c5;
+    --color-line: #34435f;
+    --color-line-strong: #6b7a96;
   }
 
   .button {
@@ -74,13 +88,14 @@
   }
 
   .button-primary {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: #ffffff;
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #16233f;
   }
 
   .button-primary:hover {
-    background: var(--color-ink-hover);
+    border-color: var(--color-accent-hover);
+    background: var(--color-accent-hover);
   }
 }
 

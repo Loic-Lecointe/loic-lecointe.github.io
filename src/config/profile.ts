@@ -2,20 +2,21 @@ export const profileConfig = {
   name: "Loïc Lecointe",
   role: "Développeur web full stack",
 
-  introduction:
-    "Trois ans en R&D industrielle, alternance comprise : applications web en Next.js et logiciel métier en C# et WPF. Je cherche un CDI dans une équipe de développement avec qui construire et progresser.",
+  headline:
+    "Je développe des applications web, de la base de données à l’interface",
 
-  facts: [
-    {
-      label: "Recherche",
-      value: "CDI, développeur web, full stack ou front-end",
-    },
-    { label: "Lieu", value: "Autour de Dunkerque, ou Lille avec télétravail" },
-    { label: "Disponibilité", value: "Immédiate" },
-  ],
+  introduction:
+    "Trois ans en R&D industrielle, alternance comprise : des applications web en Next.js et un logiciel de contrôle qualité en C#. Je cherche un poste de développeur web, front-end ou full stack.",
+
+  contract: "CDI",
+  location: "Autour de Dunkerque, ou Lille avec télétravail",
+  availability: "Disponible immédiatement",
+
+  motto:
+    "Je prends le temps de comprendre le problème et de faire des essais avant de construire.",
 
   about:
-    "Je prends le temps de comprendre le problème et de faire des essais avant de construire. Je cherche maintenant une équipe de développement où partager ces choix et progresser.",
+    "J’ai travaillé en équipe sur l’application de suivi des rivets, puis comme seul développeur sur mes derniers projets web. Je cherche aujourd’hui un CDI de développeur full stack, web ou front-end.",
 
   githubUrl: "https://github.com/Loic-Lecointe",
   linkedinUrl: "https://www.linkedin.com/in/lo%C3%AFc-lecointe-0bba70250/",

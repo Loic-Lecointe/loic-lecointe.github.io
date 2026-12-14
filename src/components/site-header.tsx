@@ -1,7 +1,7 @@
 import Link from "next/link";
 
+import { DesktopNavigation } from "@/components/desktop-navigation";
 import { MobileNavigation } from "@/components/mobile-navigation";
-import { navigationItems } from "@/config/navigation";
 import { profileConfig } from "@/config/profile";
 
 export function SiteHeader() {
@@ -15,20 +15,7 @@ export function SiteHeader() {
           {profileConfig.name}
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden lg:block">
-          <ul className="flex items-center gap-6 text-[0.9375rem]">
-            {navigationItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="py-2 text-muted transition-colors hover:text-ink"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <DesktopNavigation />
 
         <MobileNavigation />
       </div>
