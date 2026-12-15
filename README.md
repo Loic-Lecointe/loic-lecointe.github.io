@@ -149,6 +149,14 @@ Le portfolio est complet.
 
 ## CV
 
-La source du CV est `cv/cv.html`. Pour régénérer `public/cv-loic-lecointe.pdf`, ouvrir ce fichier dans Chrome ou Edge et l’imprimer en PDF (format A4, marges : aucune, graphiques d’arrière-plan activés), puis vérifier qu’il tient sur une seule page.
+La source du CV est `cv/cv.html`. Elle donne deux versions :
 
-Le CV publié ne contient pas de numéro de téléphone : il n’est donné que dans les candidatures directes.
+| Adresse à ouvrir                         | Version                                      |
+| ---------------------------------------- | -------------------------------------------- |
+| `cv/cv.html`                             | Développeur full stack (celle du site)       |
+| `cv/cv.html#front-end`                   | Développeur front-end                        |
+| `cv/cv.html#tel=…` ou `#front-end&tel=…` | La même, avec le numéro de téléphone indiqué |
+
+Ouvrir l’adresse dans Chrome ou Edge et l’imprimer en PDF (format A4, marges : aucune, graphiques d’arrière-plan activés), puis vérifier qu’elle tient sur une seule page. Le site propose `public/cv-loic-lecointe.pdf`, imprimé depuis `cv/cv.html`.
+
+Le numéro de téléphone n’est jamais enregistré dans le dépôt : il n’apparaît que dans les CV envoyés en candidature directe.
