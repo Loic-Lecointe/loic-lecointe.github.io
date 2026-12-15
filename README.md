@@ -145,4 +145,10 @@ docs/migration/anciennes-routes.md
 
 ## État du projet
 
-Le portfolio est complet. Le CV téléchargeable se trouve dans `public/cv-loic-lecointe.pdf` et doit être remplacé à chaque mise à jour.
+Le portfolio est complet.
+
+## CV
+
+La source du CV est `cv/cv.html`. Pour régénérer `public/cv-loic-lecointe.pdf`, ouvrir ce fichier dans Chrome ou Edge et l’imprimer en PDF (format A4, marges : aucune, graphiques d’arrière-plan activés), puis vérifier qu’il tient sur une seule page.
+
+Le CV publié ne contient pas de numéro de téléphone : il n’est donné que dans les candidatures directes.
