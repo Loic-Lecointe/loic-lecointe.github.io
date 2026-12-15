@@ -22,7 +22,7 @@ export function ContactSection() {
           Vous recrutez un développeur&nbsp;?
         </h2>
         <p className="mt-3 max-w-2xl text-lg leading-7 text-body lg:text-xl lg:leading-8">
-          Full stack, web ou front‑end, en CDI. J’habite à Loon-Plage, près de
+          Front‑end ou full stack, en CDI. J’habite à Loon-Plage, près de
           Dunkerque, et je suis disponible immédiatement.
         </p>
         <a

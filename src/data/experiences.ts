@@ -17,7 +17,7 @@ export const professionalExperiences = [
     contract: "Alternance",
     company: "BFlex-Techno",
     story:
-      "À la suite de cet audit, l’équipe revoit tout : conception, MVVM, organisation GitHub. Je participe à la refonte en WPF.",
+      "BFlex-Techno est la filiale R&D de Baron Groupe. À la suite de mon audit, l’équipe revoit tout : conception, MVVM, organisation GitHub. Je participe à la refonte en WPF.",
     achievements: [
       "Gestion des comptes utilisateurs et des licences.",
       "Référent GitHub : règles, structure des dépôts, aide aux collègues.",

@@ -5,9 +5,9 @@ export const presalesProject: Project = {
   title: "Application d’avant‑vente modulaire",
   summary:
     "Chaque client a des besoins différents. Plutôt que de repartir de zéro, le chargé d’affaires assemble et configure des modules réutilisables.",
-  role: "Seul développeur : interface, base de données et connexion avec l’Active Directory de l’entreprise.",
+  role: "Seul développeur de l’application : interface, modules, base de données PostgreSQL et connexion à l’Active Directory. Les données envoyées par l’application d’un collègue arrivaient par WebSocket.",
   status: "Encore en développement à mon départ.",
-  technologies: ["Next.js", "React", "TypeScript"],
+  technologies: ["Next.js", "React", "TypeScript", "PostgreSQL", "WebSocket"],
 };
 
 export const rivetsProject: Project = {
@@ -15,8 +15,8 @@ export const rivetsProject: Project = {
   title: "Suivi qualité de rivets",
   summary:
     "Les opérateurs suivent en continu les rivets qui passent dans la machine : bons, mauvais, et pour quel défaut.",
-  role: "Conception et développement en équipe, comptes utilisateurs et licences, organisation GitHub. La vision était gérée par un collègue.",
-  status: "Livrée à un client.",
+  role: "Développement en équipe agile, sur l’interface et la logique de l’application, dont les comptes utilisateurs et les licences. Je n’ai pas travaillé sur la vision ni sur les caméras.",
+  status: "Livrée au client avec la machine.",
   technologies: ["C#", ".NET", "WPF", "MVVM"],
 };
 
