@@ -8,7 +8,7 @@ export const professionalExperiences = [
     contract: "Stage",
     company: "Baron Groupe",
     story:
-      "J’audite la première version de l’application de suivi des rivets, encore sans architecture claire.",
+      "J’audite la première version de l’application de suivi des rivets, encore sans architecture claire, et je participe à son développement en WPF.",
     achievements: [],
   },
   {
@@ -25,7 +25,7 @@ export const professionalExperiences = [
   },
   {
     id: "bflex-cdi",
-    period: "Août 2024 – sept. 2026",
+    period: "Sept. 2024 – sept. 2026",
     contract: "CDI",
     company: "BFlex-Techno",
     story:
