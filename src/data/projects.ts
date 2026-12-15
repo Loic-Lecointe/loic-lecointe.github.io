@@ -20,15 +20,6 @@ export const rivetsProject: Project = {
   technologies: ["C#", ".NET", "WPF", "MVVM"],
 };
 
-export const showcaseProject: Project = {
-  slug: "site-vitrine",
-  title: "Site vitrine de l’équipe",
-  summary: "Présentation de l’équipe R&D avec des animations 3D au défilement.",
-  role: "Seul développeur, design partagé avec un collègue.",
-  status: "Développé, non publié.",
-  technologies: ["Next.js", "Tailwind CSS", "Three.js", "GSAP"],
-};
-
 export const rimcolonyProject: Project = {
   slug: "rimcolony-manager",
   title: "RimColony Manager",

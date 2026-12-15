@@ -7,7 +7,7 @@ import {
 export const strengths = [
   {
     title: "Porter seul un projet web",
-    text: "Interface, base de données et connexion à l’Active Directory, en Next.js.",
+    text: "Interface, base PostgreSQL, connexion à l’Active Directory et données reçues par WebSocket, en Next.js.",
     project: presalesProject,
   },
   {

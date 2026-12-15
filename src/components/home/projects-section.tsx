@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { ProjectCard } from "@/components/home/project-card";
-import { PresalesDemo, RivetsDemo } from "@/components/home/project-demos";
+import { AccessDemo, PresalesDemo } from "@/components/home/project-demos";
 import { RimcolonyImage } from "@/components/home/rimcolony-image";
 import { Section } from "@/components/home/section";
 import {
@@ -9,7 +9,6 @@ import {
   presalesProject,
   rimcolonyProject,
   rivetsProject,
-  showcaseProject,
 } from "@/data/projects";
 
 const groupTitleClass = "mb-5 text-xl leading-7 lg:text-2xl";
@@ -27,8 +26,7 @@ export function ProjectsSection() {
       <h3 className={groupTitleClass}>En entreprise</h3>
       <div className="space-y-6">
         <ProjectCard project={presalesProject} visual={<PresalesDemo />} />
-        <ProjectCard project={rivetsProject} visual={<RivetsDemo />} />
-        <ProjectCard project={showcaseProject} />
+        <ProjectCard project={rivetsProject} visual={<AccessDemo />} />
       </div>
 
       <h3 className={`mt-14 lg:mt-18 ${groupTitleClass}`}>
