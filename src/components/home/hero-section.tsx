@@ -3,14 +3,15 @@ import Link from "next/link";
 import {
   BriefcaseIcon,
   CalendarCheckIcon,
+  CheckIcon,
   DownloadSimpleIcon,
+  LockSimpleIcon,
   MapPinIcon,
 } from "@phosphor-icons/react/ssr";
 
 import {
   CameraPreview,
   CommunicationPreview,
-  Rivet,
 } from "@/components/home/project-art";
 import { RimcolonyImage } from "@/components/home/rimcolony-image";
 import { profileConfig } from "@/config/profile";
@@ -25,6 +26,13 @@ const facts = [
   { Icon: BriefcaseIcon, text: profileConfig.contract },
   { Icon: MapPinIcon, text: profileConfig.location },
   { Icon: CalendarCheckIcon, text: profileConfig.availability },
+];
+
+// A miniature of the access demo: what one user may open.
+const accessPreview = [
+  { name: "Production", open: true },
+  { name: "Graphiques", open: true },
+  { name: "Comptes", open: false },
 ];
 
 type WorkLinkProps = {
@@ -123,26 +131,37 @@ export function HeroSection() {
               className="aspect-[16/9] w-full object-cover object-top"
             />
           </WorkLink>
-          <WorkLink project={presalesProject} detail="Next.js et PostgreSQL">
+          <WorkLink
+            project={presalesProject}
+            detail="Application web, développée seul"
+          >
             <span className="flex flex-1 flex-col justify-center gap-2 bg-[#edf1f7] p-4 dark:bg-[#213a5f]">
               <CameraPreview />
               <CommunicationPreview />
             </span>
           </WorkLink>
           <WorkLink project={rivetsProject} detail="Logiciel C# livré">
-            <span className="flex flex-1 items-center bg-[#edf1f7] p-4 dark:bg-[#213a5f]">
-              <span className="relative grid w-full grid-cols-3 py-3">
-                <span className="rivet-check absolute inset-y-0 left-1/3 w-1/3 rounded-lg bg-accent" />
-                <span className="relative">
-                  <Rivet defect={null} />
+            <span
+              aria-hidden="true"
+              className="flex flex-1 flex-col justify-center gap-1.5 bg-[#edf1f7] p-4 text-xs leading-4 dark:bg-[#213a5f]"
+            >
+              {accessPreview.map(({ name, open }) => (
+                <span
+                  key={name}
+                  className={`flex items-center justify-between gap-2 rounded-md px-2 py-1.5 ${
+                    open
+                      ? "bg-white font-medium dark:bg-[#0e1626]"
+                      : "border border-dashed border-[#c3cad4] text-[#586377] dark:border-line dark:text-muted"
+                  }`}
+                >
+                  {name}
+                  {open ? (
+                    <CheckIcon className="size-3.5 shrink-0" />
+                  ) : (
+                    <LockSimpleIcon className="size-3.5 shrink-0" />
+                  )}
                 </span>
-                <span className="relative">
-                  <Rivet defect="tige tordue" />
-                </span>
-                <span className="relative">
-                  <Rivet defect={null} />
-                </span>
-              </span>
+              ))}
             </span>
           </WorkLink>
         </nav>

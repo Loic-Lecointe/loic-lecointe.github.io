@@ -98,21 +98,32 @@ export function PresalesDemo() {
 const roles = ["Opérateur", "Administrateur"] as const;
 type Role = (typeof roles)[number];
 
-const licensedModules = ["Caméras", "Graphiques", "Réception de données"];
+const licensedModules = [
+  "Caméras",
+  "Graphiques",
+  "Réception de données",
+] as const;
+type LicensedModule = (typeof licensedModules)[number];
 
 // What the logged-in user sees: a screen needs both the right role and the licence.
-const screens: readonly { name: string; module?: string; adminOnly?: true }[] =
-  [
-    { name: "Suivi de la production" },
-    { name: "Caméras", module: "Caméras" },
-    { name: "Graphiques", module: "Graphiques" },
-    { name: "Réception de données", module: "Réception de données" },
-    { name: "Comptes et licences", adminOnly: true },
-  ];
+const screens: readonly {
+  name: string;
+  module?: LicensedModule;
+  adminOnly?: true;
+}[] = [
+  { name: "Suivi de la production" },
+  { name: "Caméras", module: "Caméras" },
+  { name: "Graphiques", module: "Graphiques" },
+  { name: "Réception de données", module: "Réception de données" },
+  { name: "Comptes et licences", adminOnly: true },
+];
 
 export function AccessDemo() {
   const [role, setRole] = useState<Role>("Opérateur");
-  const [licence, setLicence] = useState(["Caméras", "Graphiques"]);
+  const [licence, setLicence] = useState<LicensedModule[]>([
+    "Caméras",
+    "Graphiques",
+  ]);
 
   return (
     <Demo

@@ -153,12 +153,8 @@
     animation: message 1800ms ease-in-out 600ms 2;
   }
 
-  .rivet-check {
-    animation: rivet-check 2000ms ease-in-out 600ms 2;
-  }
-
   .preview:is(:hover, :focus-visible)
-    :is(.belt-parts, .belt-checked, .message, .rivet-check) {
+    :is(.belt-parts, .belt-checked, .message) {
     animation-iteration-count: infinite;
   }
 
@@ -169,7 +165,7 @@
         view-timeline: --preview;
       }
 
-      .preview :is(.belt-parts, .belt-checked, .message, .rivet-check) {
+      .preview :is(.belt-parts, .belt-checked, .message) {
         animation-delay: 0s;
         animation-duration: auto;
         animation-timeline: --preview;
@@ -234,28 +230,6 @@
 
   75% {
     transform: translateX(-62px);
-  }
-}
-
-@keyframes rivet-check {
-  0%,
-  10%,
-  90%,
-  100% {
-    transform: none;
-    background-color: var(--color-accent);
-  }
-
-  25%,
-  40% {
-    transform: translateX(-100%);
-    background-color: rgb(154 165 184 / 0.35);
-  }
-
-  60%,
-  75% {
-    transform: translateX(100%);
-    background-color: rgb(154 165 184 / 0.35);
   }
 }
 
