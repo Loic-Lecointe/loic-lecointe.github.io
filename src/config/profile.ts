@@ -9,7 +9,7 @@ export const profileConfig = {
     "Trois ans en R&D industrielle, alternance comprise : des applications web en Next.js et un logiciel C# livré à un client. Je cherche un poste de développeur front‑end ou full stack, au sein d’une équipe de développement.",
 
   contract: "CDI",
-  location: "Autour de Dunkerque, ou Lille avec télétravail",
+  location: "Côte d’Opale, ou Lille avec télétravail",
   availability: "Disponible immédiatement",
 
   motto:
