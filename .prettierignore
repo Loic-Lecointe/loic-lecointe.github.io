@@ -8,3 +8,5 @@ test-results/
 
 next-env.d.ts
 package-lock.json
+# Hand-tuned for print: formatting would change the CV layout.
+cv/

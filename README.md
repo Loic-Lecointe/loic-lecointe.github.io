@@ -1,6 +1,6 @@
 # Portfolio de Loïc Lecointe
 
-Portfolio de Loïc Lecointe, développeur full stack : https://loic-lecointe-portfolio.vercel.app
+Portfolio de Loïc Lecointe, développeur front-end et full stack : https://loic-lecointe-portfolio.vercel.app
 
 Il présente mes projets, mon expérience et mes compétences. Deux applications d’entreprise confidentielles y sont montrées sous forme de démonstrations interactives simplifiées.
 
@@ -145,4 +145,18 @@ docs/migration/anciennes-routes.md
 
 ## État du projet
 
-Le portfolio est complet. Le CV téléchargeable se trouve dans `public/cv-loic-lecointe.pdf` et doit être remplacé à chaque mise à jour.
+Le portfolio est complet.
+
+## CV
+
+La source du CV est `cv/cv.html`. Elle donne deux versions :
+
+| Adresse à ouvrir                         | Version                                      |
+| ---------------------------------------- | -------------------------------------------- |
+| `cv/cv.html`                             | Développeur full stack (celle du site)       |
+| `cv/cv.html#front-end`                   | Développeur front-end                        |
+| `cv/cv.html#tel=…` ou `#front-end&tel=…` | La même, avec le numéro de téléphone indiqué |
+
+Ouvrir l’adresse dans Chrome ou Edge et l’imprimer en PDF (format A4, marges : aucune, graphiques d’arrière-plan activés), puis vérifier qu’elle tient sur une seule page. Le site propose `public/cv-loic-lecointe.pdf`, imprimé depuis `cv/cv.html`.
+
+Le numéro de téléphone n’est jamais enregistré dans le dépôt : il n’apparaît que dans les CV envoyés en candidature directe.

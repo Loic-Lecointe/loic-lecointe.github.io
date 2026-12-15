@@ -2,7 +2,7 @@ import type { Project } from "@/types/project";
 
 type ProjectCardProps = {
   project: Project;
-  visual?: React.ReactNode;
+  visual: React.ReactNode;
   /** "wide" puts the visual beside the text, "tall" above it. */
   layout?: "wide" | "tall";
 };
@@ -54,7 +54,7 @@ export function ProjectCard({
           {project.title}
         </h4>
         <p className="mt-3 mb-6 text-body last:mb-0">{project.summary}</p>
-        {visual && details}
+        {details}
         {project.codeUrl && (
           <a
             href={project.codeUrl}
@@ -66,7 +66,7 @@ export function ProjectCard({
           </a>
         )}
       </div>
-      {isWide && (visual ?? details)}
+      {isWide && visual}
     </article>
   );
 }

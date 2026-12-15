@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { CheckIcon, LockSimpleIcon } from "@phosphor-icons/react";
 
 import {
   CameraPreview,
   CommunicationPreview,
   CustomPreview,
-  Rivet,
-  type Defect,
 } from "@/components/home/project-art";
 
 // Small interactive models: real screenshots of these applications cannot be published.
@@ -28,6 +27,10 @@ function Demo({ instruction, caption, children }: DemoProps) {
   );
 }
 
+const optionClass =
+  "flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-line px-3 py-2 text-[0.9375rem] leading-5 transition-colors hover:border-line-strong has-checked:border-accent";
+const legendClass = "mb-2 text-sm text-muted";
+
 const modules = [
   { name: "Caméra", preview: <CameraPreview /> },
   { name: "Communication", preview: <CommunicationPreview /> },
@@ -46,10 +49,7 @@ export function PresalesDemo() {
         <fieldset className="space-y-2">
           <legend className="sr-only">Modules à inclure</legend>
           {modules.map(({ name }) => (
-            <label
-              key={name}
-              className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-line px-3 py-2 text-[0.9375rem] leading-5 transition-colors hover:border-line-strong has-checked:border-accent"
-            >
+            <label key={name} className={optionClass}>
               <input
                 type="checkbox"
                 checked={selected.includes(name)}
@@ -95,78 +95,117 @@ export function PresalesDemo() {
   );
 }
 
-const rivets: readonly (Defect | null)[] = [
-  null,
-  null,
-  "tige tordue",
-  null,
-  null,
-  "tête fissurée",
-  null,
-  null,
-  null,
-  "tête décentrée",
+const roles = ["Opérateur", "Administrateur"] as const;
+type Role = (typeof roles)[number];
+
+const licensedModules = [
+  "Caméras",
+  "Graphiques",
+  "Réception de données",
+] as const;
+type LicensedModule = (typeof licensedModules)[number];
+
+// What the logged-in user sees: a screen needs both the right role and the licence.
+const screens: readonly {
+  name: string;
+  module?: LicensedModule;
+  adminOnly?: true;
+}[] = [
+  { name: "Suivi de la production" },
+  { name: "Caméras", module: "Caméras" },
+  { name: "Graphiques", module: "Graphiques" },
+  { name: "Réception de données", module: "Réception de données" },
+  { name: "Comptes et licences", adminOnly: true },
 ];
 
-const defectCount = rivets.filter(Boolean).length;
-
-export function RivetsDemo() {
-  const [checked, setChecked] = useState<readonly number[]>([]);
-
-  const last = checked.at(-1);
-  const found = checked.filter((index) => rivets[index]).length;
-
-  let message = `${defectCount} rivets sur ${rivets.length} ont un défaut.`;
-  if (found === defectCount) {
-    message = `Les ${defectCount} défauts sont trouvés.`;
-  } else if (last !== undefined) {
-    message = rivets[last]
-      ? `Rivet mauvais : ${rivets[last]}.`
-      : "Celui-ci est bon.";
-  }
+export function AccessDemo() {
+  const [role, setRole] = useState<Role>("Opérateur");
+  const [licence, setLicence] = useState<LicensedModule[]>([
+    "Caméras",
+    "Graphiques",
+  ]);
 
   return (
     <Demo
-      instruction="Trouvez les rivets mauvais"
-      caption="Modèle simplifié, défauts d’exemple"
+      instruction="Réglez les droits d’un utilisateur"
+      caption="Modèle simplifié, rôles et modules d’exemple"
     >
-      <ul className="grid grid-cols-5 gap-2">
-        {rivets.map((defect, index) => {
-          const isChecked = checked.includes(index);
-          return (
-            <li key={index}>
-              <button
-                type="button"
-                aria-pressed={isChecked}
-                aria-label={`Rivet ${index + 1}, ${defect ?? "aspect normal"}`}
-                onClick={() =>
-                  !isChecked && setChecked((current) => [...current, index])
-                }
-                className={`w-full cursor-pointer rounded-lg border py-3 transition-colors ${
-                  !isChecked
-                    ? "border-line hover:border-line-strong"
-                    : defect
-                      ? "border-accent bg-accent/20"
-                      : "border-line opacity-40"
-                }`}
-              >
-                <Rivet defect={defect} />
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="mt-4 flex min-h-22 flex-wrap content-start items-center justify-between gap-x-4 sm:min-h-11">
-        <p role="status">{message}</p>
-        {checked.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setChecked([])}
-            className="min-h-11 cursor-pointer underline decoration-accent underline-offset-4"
-          >
-            Recommencer
-          </button>
-        )}
+      <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="space-y-4">
+          <fieldset className="space-y-2">
+            <legend className={legendClass}>Rôle</legend>
+            {roles.map((name) => (
+              <label key={name} className={optionClass}>
+                <input
+                  type="radio"
+                  name="access-role"
+                  checked={role === name}
+                  onChange={() => setRole(name)}
+                  className="size-4 shrink-0 accent-accent"
+                />
+                {name}
+              </label>
+            ))}
+          </fieldset>
+          <fieldset className="space-y-2">
+            <legend className={legendClass}>Licence du client</legend>
+            {licensedModules.map((name) => (
+              <label key={name} className={optionClass}>
+                <input
+                  type="checkbox"
+                  checked={licence.includes(name)}
+                  onChange={() =>
+                    setLicence((current) =>
+                      current.includes(name)
+                        ? current.filter((item) => item !== name)
+                        : [...current, name],
+                    )
+                  }
+                  className="size-4 shrink-0 accent-accent"
+                />
+                {name}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+
+        <div className="rounded-lg bg-white text-[#16233f] dark:bg-[#0e1626] dark:text-white">
+          <p className="border-b border-[#dfe3e8] px-3 py-2 text-sm dark:border-line">
+            Écran de l’utilisateur
+          </p>
+          <ul className="space-y-2 p-3 text-sm">
+            {screens.map(({ name, module, adminOnly }) => {
+              const blocked =
+                adminOnly && role !== "Administrateur"
+                  ? "Réservé à l’administrateur"
+                  : module && !licence.includes(module)
+                    ? "Hors licence"
+                    : null;
+              return (
+                <li
+                  key={name}
+                  className={`flex min-h-11 flex-wrap items-center justify-between gap-x-3 rounded-md px-2.5 py-2 ${
+                    blocked
+                      ? "border border-dashed border-[#c3cad4] text-[#586377] dark:border-line dark:text-muted"
+                      : "bg-[#edf1f7] dark:bg-[#213a5f]"
+                  }`}
+                >
+                  <span className={blocked ? undefined : "font-medium"}>
+                    {name}
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    {blocked ? (
+                      <LockSimpleIcon aria-hidden="true" className="size-4" />
+                    ) : (
+                      <CheckIcon aria-hidden="true" className="size-4" />
+                    )}
+                    {blocked ?? "Accessible"}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </Demo>
   );
